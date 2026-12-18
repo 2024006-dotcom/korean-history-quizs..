@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>역사탐구반 · 한국사 주요 인물 100인 퀴즈</title>
+  <title>역사탐구반 · 한국사 주요 인물 167인 퀴즈</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
@@ -857,12 +857,12 @@
       <div class="brand">
         <div class="brand-seal">史</div>
         <div class="brand-title">
-          <h1>한국사 주요 인물 100인</h1>
+          <h1>한국사 주요 인물 167인</h1>
           <p>역사탐구반 · 시대별 인물 추첨 퀴즈</p>
         </div>
       </div>
       <div class="header-controls">
-        <div class="total-badge" id="totalRemainingBadge">남은 인물: 100 / 100명</div>
+        <div class="total-badge" id="totalRemainingBadge">남은 인물: 167 / 167명</div>
         <button class="btn-reset" id="btnResetAll" title="모든 진행 상황을 초기화합니다">처음부터 다시</button>
       </div>
     </div>
@@ -993,7 +993,7 @@
       { id: "era8", name: "일제강점기 ~ 현대", short: "일제강점기·현대" }
     ];
 
-    // ==================== 한국사 주요 인물 100명 데이터 ====================
+    // ==================== 한국사 주요 인물 167명 데이터 ====================
     const PEOPLE_DATA = [
       // 1. 선사 시대 ~ 고조선 · 여러 나라 (1~5)
       { no: 1, eraId: "era1", name: "단군왕검", subEra: "고조선", desc: "고조선 건국 (홍익인간의 건국 이념)", wiki: "단군" },
@@ -1109,7 +1109,89 @@
       { no: 97, eraId: "era8", name: "홍범도", subEra: "일제강점기", desc: "대한독립군을 이끌고 1920년 봉오동 전투 승리", wiki: "홍범도" },
       { no: 98, eraId: "era8", name: "윤봉길", subEra: "일제강점기", desc: "1932년 한인애국단 단원으로 상하이 훙커우 공원 의거", wiki: "윤봉길" },
       { no: 99, eraId: "era8", name: "이승만", subEra: "현대", desc: "1948년 수립된 대한민국의 초대 대통령", wiki: "이승만" },
-      { no: 100, eraId: "era8", name: "김대중", subEra: "현대", desc: "대한민국 제15대 대통령, 2000년 6·15 남북 공동 선언 발표", wiki: "김대중" }
+      { no: 100, eraId: "era8", name: "김대중", subEra: "현대", desc: "대한민국 제15대 대통령, 2000년 6·15 남북 공동 선언 발표", wiki: "김대중" },
+
+      // ==================== 추가 인물 67명 (101~167) ====================
+      // 삼국 시대 추가
+      { no: 101, eraId: "era2", name: "유리왕", subEra: "고구려", desc: "황조가를 지은 고구려 제2대 왕", wiki: "유리명왕" },
+      { no: 102, eraId: "era2", name: "태조왕", subEra: "고구려", desc: "옥저를 정복하고 고구려의 세력 확대", wiki: "태조대왕" },
+      { no: 103, eraId: "era2", name: "동천왕", subEra: "고구려", desc: "위나라의 침입을 받은 고구려의 왕", wiki: "동천왕" },
+      { no: 104, eraId: "era2", name: "개로왕", subEra: "백제", desc: "고구려 장수왕의 공격으로 전사한 백제의 왕", wiki: "개로왕" },
+      { no: 105, eraId: "era2", name: "동성왕", subEra: "백제", desc: "신라와 동맹을 강화한 백제의 왕", wiki: "동성왕" },
+      { no: 106, eraId: "era2", name: "의자왕", subEra: "백제", desc: "백제의 마지막 왕", wiki: "의자왕" },
+      { no: 107, eraId: "era2", name: "김춘추", subEra: "신라", desc: "당나라와 동맹을 맺어 삼국 통일의 기반 마련", wiki: "태종무열왕" },
+      { no: 108, eraId: "era2", name: "온달", subEra: "고구려", desc: "평강공주의 남편이자 고구려의 장군", wiki: "온달" },
+      { no: 109, eraId: "era2", name: "평강공주", subEra: "고구려", desc: "온달과 관련된 설화의 주인공", wiki: "평강공주" },
+      { no: 110, eraId: "era2", name: "호동왕자", subEra: "고구려", desc: "낙랑국의 자명고 설화와 관련된 왕자", wiki: "호동" },
+      { no: 111, eraId: "era2", name: "김알지", subEra: "신라", desc: "신라 김씨 왕실의 시조로 전해지는 인물", wiki: "김알지" },
+
+      // 남북국·후삼국 시대 추가
+      { no: 112, eraId: "era3", name: "설총", subEra: "통일 신라", desc: "이두를 정리하고 유학 발전에 기여", wiki: "설총" },
+      { no: 113, eraId: "era3", name: "강수", subEra: "통일 신라", desc: "외교 문서 작성에 뛰어났던 문장가", wiki: "강수 (신라)" },
+      { no: 114, eraId: "era3", name: "궁예", subEra: "후삼국 시대", desc: "후고구려를 건국", wiki: "궁예" },
+      { no: 115, eraId: "era3", name: "견훤", subEra: "후삼국 시대", desc: "후백제를 건국", wiki: "견훤" },
+      { no: 116, eraId: "era3", name: "대무예", subEra: "발해", desc: "발해의 제2대 왕으로 영토 확장", wiki: "발해 무왕" },
+      { no: 117, eraId: "era3", name: "문왕", subEra: "발해", desc: "당과 교류하고 발해의 발전에 기여", wiki: "발해 문왕" },
+
+      // 고려 시대 추가
+      { no: 118, eraId: "era4", name: "혜종", subEra: "고려", desc: "고려 제2대 왕", wiki: "고려 혜종" },
+      { no: 119, eraId: "era4", name: "문종", subEra: "고려", desc: "고려의 문화와 경제 발전을 이끈 왕", wiki: "고려 문종" },
+      { no: 120, eraId: "era4", name: "예종", subEra: "고려", desc: "국학에 양현고를 설치하는 등 교육 발전에 힘씀", wiki: "고려 예종" },
+      { no: 121, eraId: "era4", name: "인종", subEra: "고려", desc: "묘청의 서경 천도 운동 당시의 왕", wiki: "고려 인종" },
+      { no: 122, eraId: "era4", name: "의종", subEra: "고려", desc: "무신정변으로 왕위에서 쫓겨난 왕", wiki: "고려 의종" },
+      { no: 123, eraId: "era4", name: "최영", subEra: "고려", desc: "홍건적과 왜구를 물리친 고려의 장군", wiki: "최영" },
+      { no: 124, eraId: "era4", name: "안향", subEra: "고려", desc: "성리학을 고려에 소개한 학자", wiki: "안향" },
+      { no: 125, eraId: "era4", name: "이제현", subEra: "고려", desc: "고려 후기의 대표적인 성리학자", wiki: "이제현" },
+      { no: 126, eraId: "era4", name: "일연", subEra: "고려", desc: "《삼국유사》를 편찬한 승려", wiki: "일연" },
+      { no: 127, eraId: "era4", name: "이색", subEra: "고려", desc: "고려 말 성리학 발전에 기여한 학자", wiki: "이색" },
+      { no: 128, eraId: "era4", name: "신숭겸", subEra: "고려", desc: "공산 전투에서 왕건을 구한 장군", wiki: "신숭겸" },
+      { no: 129, eraId: "era4", name: "배중손", subEra: "고려", desc: "몽골에 맞서 삼별초의 항쟁을 이끈 인물", wiki: "배중손" },
+      { no: 130, eraId: "era4", name: "만적", subEra: "고려", desc: "노비 신분 해방을 위해 봉기를 계획", wiki: "만적" },
+      { no: 131, eraId: "era4", name: "망이", subEra: "고려", desc: "망이·망소이의 난을 주도", wiki: "망이" },
+
+      // 조선 전기 추가
+      { no: 132, eraId: "era5", name: "김시습", subEra: "조선", desc: "《금오신화》를 저술한 학자이자 문인", wiki: "김시습" },
+      { no: 133, eraId: "era5", name: "신사임당", subEra: "조선", desc: "그림과 글씨에 뛰어났던 여성 예술가", wiki: "신사임당" },
+      { no: 134, eraId: "era5", name: "황진이", subEra: "조선", desc: "뛰어난 시조를 남긴 여성 문인", wiki: "황진이" },
+      { no: 135, eraId: "era5", name: "한명회", subEra: "조선", desc: "세조의 왕위 등극을 도운 정치가", wiki: "한명회" },
+      { no: 136, eraId: "era5", name: "남이", subEra: "조선", desc: "조선 전기의 유명한 장군", wiki: "남이" },
+      { no: 137, eraId: "era5", name: "한석봉", subEra: "조선", desc: "뛰어난 글씨로 유명한 서예가", wiki: "한호" },
+      { no: 138, eraId: "era5", name: "허난설헌", subEra: "조선", desc: "뛰어난 한시를 남긴 여성 시인", wiki: "허난설헌" },
+      { no: 139, eraId: "era5", name: "허균", subEra: "조선", desc: "《홍길동전》을 저술한 작가", wiki: "허균" },
+      { no: 140, eraId: "era5", name: "정철", subEra: "조선", desc: "《관동별곡》과 《사미인곡》을 저술", wiki: "정철" },
+      { no: 141, eraId: "era5", name: "윤선도", subEra: "조선", desc: "《어부사시사》를 지은 시조 작가", wiki: "윤선도" },
+      { no: 142, eraId: "era5", name: "이항복", subEra: "조선", desc: "오성과 한음 이야기의 오성", wiki: "이항복" },
+      { no: 143, eraId: "era5", name: "이덕형", subEra: "조선", desc: "오성과 한음 이야기의 한음", wiki: "이덕형" },
+      { no: 144, eraId: "era5", name: "김종직", subEra: "조선", desc: "사림파의 성장에 기여한 학자", wiki: "김종직" },
+      { no: 145, eraId: "era5", name: "김일손", subEra: "조선", desc: "사림파 학자로 무오사화 때 희생", wiki: "김일손" },
+
+      // 조선 후기 추가
+      { no: 146, eraId: "era6", name: "신립", subEra: "조선", desc: "임진왜란 때 충주 탄금대 전투에서 활약", wiki: "신립" },
+      { no: 147, eraId: "era6", name: "원균", subEra: "조선", desc: "임진왜란 당시 조선 수군의 장수", wiki: "원균" },
+      { no: 148, eraId: "era6", name: "논개", subEra: "조선", desc: "임진왜란 때 왜장을 끌어안고 순국", wiki: "논개" },
+      { no: 149, eraId: "era6", name: "송시열", subEra: "조선", desc: "조선 후기의 대표적인 성리학자", wiki: "송시열" },
+      { no: 150, eraId: "era6", name: "김육", subEra: "조선", desc: "대동법 확대에 기여", wiki: "김육" },
+      { no: 151, eraId: "era6", name: "유형원", subEra: "조선", desc: "토지 제도 개혁을 주장한 실학자", wiki: "유형원" },
+      { no: 152, eraId: "era6", name: "이익", subEra: "조선", desc: "《성호사설》을 저술한 실학자", wiki: "이익 (1681년)" },
+      { no: 153, eraId: "era6", name: "홍대용", subEra: "조선", desc: "지전설을 주장한 실학자", wiki: "홍대용" },
+      { no: 154, eraId: "era6", name: "김정호", subEra: "조선", desc: "《대동여지도》를 제작한 지리학자", wiki: "김정호" },
+      { no: 155, eraId: "era6", name: "김만덕", subEra: "조선", desc: "제주도 흉년 때 재산을 나누어 백성을 구제", wiki: "김만덕" },
+      { no: 156, eraId: "era6", name: "장희빈", subEra: "조선", desc: "숙종 때 왕비가 되었던 인물", wiki: "희빈 장씨" },
+      { no: 157, eraId: "era6", name: "최제우", subEra: "조선", desc: "동학을 창시", wiki: "최제우" },
+      { no: 158, eraId: "era6", name: "최시형", subEra: "조선", desc: "동학의 2대 교주", wiki: "최시형" },
+      { no: 159, eraId: "era6", name: "김삿갓", subEra: "조선", desc: "풍자적인 시를 남긴 방랑 시인", wiki: "김병연" },
+
+      // 개항기 ~ 대한제국 추가
+      { no: 160, eraId: "era7", name: "최익현", subEra: "개항기", desc: "을사늑약에 반대하고 항일 의병운동 전개", wiki: "최익현" },
+      { no: 161, eraId: "era7", name: "서재필", subEra: "개항기", desc: "독립신문을 창간하고 독립협회 활동", wiki: "서재필" },
+      { no: 162, eraId: "era7", name: "민영환", subEra: "대한제국", desc: "을사늑약에 항거하여 자결", wiki: "민영환" },
+
+      // 일제강점기 ~ 현대 추가
+      { no: 163, eraId: "era8", name: "이회영", subEra: "일제강점기", desc: "신흥무관학교 설립에 기여한 독립운동가", wiki: "이회영" },
+      { no: 164, eraId: "era8", name: "손병희", subEra: "일제강점기", desc: "3·1 운동 민족대표 33인 중 한 명", wiki: "손병희" },
+      { no: 165, eraId: "era8", name: "방정환", subEra: "일제강점기", desc: "어린이날 제정과 어린이 인권 향상에 기여", wiki: "방정환" },
+      { no: 166, eraId: "era8", name: "이봉창", subEra: "일제강점기", desc: "일본 도쿄에서 일본 국왕을 대상으로 의거", wiki: "이봉창" },
+      { no: 167, eraId: "era8", name: "나석주", subEra: "일제강점기", desc: "동양척식주식회사와 조선식산은행에 의거", wiki: "나석주" }
     ];
 
     // ==================== 상태 관리 ====================
@@ -1277,8 +1359,8 @@
 
       if (totalLeft === 0) {
         btnSpin.disabled = true;
-        btnSpin.textContent = "100인 퀴즈 완료!";
-        spinStatusMsg.textContent = "🎉 모든 시대 100명의 인물을 전부 정복하셨습니다! 상단의 '처음부터 다시'를 눌러 초기화할 수 있습니다.";
+        btnSpin.textContent = `${PEOPLE_DATA.length}인 퀴즈 완료!`;
+        spinStatusMsg.textContent = `🎉 모든 시대 ${PEOPLE_DATA.length}명의 인물을 전부 정복하셨습니다! 상단의 '처음부터 다시'를 눌러 초기화할 수 있습니다.`;
       } else {
         btnSpin.disabled = false;
         btnSpin.textContent = "돌림판 돌리기";
@@ -1460,7 +1542,7 @@
 
     // 전체 초기화
     btnResetAll.addEventListener("click", () => {
-      if (confirm("지금까지 푼 기록을 모두 초기화하고 100명 전체를 다시 시작할까요?")) {
+      if (confirm(`지금까지 푼 기록을 모두 초기화하고 ${PEOPLE_DATA.length}명 전체를 다시 시작할까요?`)) {
         stopQuizTimer();
         completedIds.clear();
         currentPerson = null;
