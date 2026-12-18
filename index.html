@@ -34,7 +34,6 @@
     body {
       font-family: 'Gowun Batang', 'Noto Serif KR', serif;
       background-color: var(--hanji-bg);
-      /* 한지 섬유질 & 은은한 전통 창살 격자 패턴 */
       background-image: 
         linear-gradient(rgba(74, 53, 37, 0.04) 1px, transparent 1px),
         linear-gradient(90deg, rgba(74, 53, 37, 0.04) 1px, transparent 1px);
@@ -58,7 +57,6 @@
       z-index: 10;
     }
 
-    /* 기와 물결 하단 장식 */
     header::after {
       content: "";
       position: absolute;
@@ -87,7 +85,6 @@
       gap: 14px;
     }
 
-    /* 붉은 인장(낙관) 스타일 로고 */
     .brand-seal {
       width: 44px;
       height: 44px;
@@ -229,7 +226,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 한옥 창호(문살) 테두리 액자 */
     .hanok-frame {
       width: 100%;
       background: var(--hanji-card);
@@ -245,7 +241,6 @@
       position: relative;
     }
 
-    /* 네 귀퉁이 전통 놋쇠 장석 느낌 */
     .corner-ornament {
       position: absolute;
       width: 18px;
@@ -258,7 +253,6 @@
     .corner-bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
     .corner-br { bottom: 8px; right: 8px; border-left: none; border-top: none; }
 
-    /* 나무 현판(扁額) 스타일 타이틀 */
     .hyonpan-title {
       display: inline-block;
       background: var(--wood-dark);
@@ -311,7 +305,7 @@
     .slot-window {
       position: relative;
       width: 100%;
-      height: 270px; /* 90px * 3칸 */
+      height: 270px;
       background: #1c1510;
       border: 7px solid var(--wood-mid);
       border-radius: 6px;
@@ -322,7 +316,6 @@
         0 10px 24px rgba(34, 27, 22, 0.25);
     }
 
-    /* 중앙 놋쇠 금테 당첨선 */
     .slot-center-line {
       position: absolute;
       top: 90px;
@@ -384,7 +377,6 @@
       background: rgba(255, 255, 255, 0.12);
     }
 
-    /* 붉은 인장 스타일 메인 버튼 */
     .btn-spin {
       background: linear-gradient(180deg, #b83232 0%, var(--seal-red) 100%);
       color: #faf6ee;
@@ -426,7 +418,7 @@
       color: var(--seal-red);
     }
 
-    /* ==================== 2. 퀴즈 출제 화면 (한지 두루마리) ==================== */
+    /* ==================== 2. 퀴즈 출제 화면 ==================== */
     .quiz-card {
       width: 100%;
       background: var(--hanji-card);
@@ -476,7 +468,6 @@
       border-radius: 3px;
     }
 
-    /* 퀴즈 본문 2단 레이아웃 (좌: 인물 사진 / 우: 문제+힌트+버튼) */
     .quiz-body-grid {
       display: grid;
       grid-template-columns: 240px 1fr;
@@ -523,7 +514,6 @@
       word-break: keep-all;
     }
 
-    /* 초성 힌트 영역 */
     .hint-area {
       display: flex;
       flex-wrap: wrap;
@@ -646,7 +636,7 @@
       width: 100%;
       height: 100%;
       background: linear-gradient(90deg, var(--brass-gold) 0%, var(--brass-light) 100%);
-      transform-origin: right center; /* 왼쪽에서 오른쪽으로 줄어듦 */
+      transform-origin: right center;
       transform: scaleX(1);
       will-change: transform;
     }
@@ -655,7 +645,7 @@
       background: linear-gradient(90deg, var(--seal-red) 0%, #e04f4f 100%);
     }
 
-    /* ==================== 3. 정답 팝업 모달 (족자 & 인물 초상화) ==================== */
+    /* ==================== 3. 정답 팝업 모달 ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -706,12 +696,12 @@
       }
     }
 
-    /* 인물 초상화 족자 프레임 (퀴즈 화면 · 정답 모달 공용) */
+    /* 인물 초상화 족자 프레임 */
     .portrait-box {
       width: 240px;
       height: 300px;
       margin: 0 auto;
-      background: #efe6d5;
+      background: #e5e7eb;
       border: 5px solid var(--wood-mid);
       outline: 2px solid var(--brass-gold);
       outline-offset: -6px;
@@ -732,47 +722,22 @@
       display: block;
     }
 
-    /* 사진이 없을 때 표시되는 전통 초상 그래픽 카드 */
-    .portrait-fallback {
+    /* 인스타 기본 프로필 스타일의 역사 인물 실루엣 */
+    .ig-avatar {
       width: 100%;
       height: 100%;
       display: flex;
-      flex-direction: column;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 18px;
-      text-align: center;
-      background: radial-gradient(circle at center, #faf6ee 0%, #e4d7c1 100%);
-      color: var(--wood-dark);
+      background: linear-gradient(180deg, #dde1e7 0%, #cfd5dd 100%);
+      position: relative;
+      overflow: hidden;
     }
 
-    .fallback-seal {
-      width: 64px;
-      height: 64px;
-      border: 3px solid var(--seal-red);
-      color: var(--seal-red);
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Noto Serif KR', serif;
-      font-size: 1.7rem;
-      font-weight: 900;
-      margin-bottom: 14px;
-      background: rgba(163, 41, 41, 0.06);
-    }
-
-    .fallback-name {
-      font-family: 'Noto Serif KR', serif;
-      font-size: 1.5rem;
-      font-weight: 900;
-      margin-bottom: 6px;
-    }
-
-    .fallback-era {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--wood-light);
+    .ig-avatar svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .portrait-caption {
@@ -787,7 +752,6 @@
       text-align: center;
     }
 
-    /* 정답 텍스트 영역 */
     .answer-details {
       display: flex;
       flex-direction: column;
@@ -941,10 +905,8 @@
         </div>
 
         <div class="quiz-body-grid">
-          <!-- 좌측: 퀴즈 인물 사진 (이름 비공개) -->
-          <div class="portrait-box" id="quizPortraitContainer">
-            <!-- 자바스크립트로 초상화 이미지 또는 '?' 기본 카드 삽입 -->
-          </div>
+          <!-- 좌측: 퀴즈 인물 사진 (텍스트 없이 사진 또는 신분별 기본 프로필 실루엣) -->
+          <div class="portrait-box" id="quizPortraitContainer"></div>
 
           <!-- 우측: 질문, 초성 힌트, 버튼 -->
           <div class="quiz-content-col">
@@ -989,9 +951,7 @@
       <span class="corner-ornament corner-br"></span>
 
       <div class="modal-grid">
-        <div class="portrait-box" id="portraitContainer">
-          <!-- 자바스크립트로 초상화 이미지 또는 전통 그래픽 삽입 -->
-        </div>
+        <div class="portrait-box" id="portraitContainer"></div>
 
         <div class="answer-details">
           <div class="answer-tag-row">
@@ -1029,14 +989,12 @@
 
     // ==================== 한국사 주요 인물 167명 데이터 ====================
     const PEOPLE_DATA = [
-      // 1. 선사 시대 ~ 고조선 · 여러 나라 (1~5)
       { no: 1, eraId: "era1", name: "단군왕검", subEra: "고조선", desc: "고조선 건국 (홍익인간의 건국 이념)", wiki: "단군" },
       { no: 2, eraId: "era1", name: "위만", subEra: "고조선", desc: "위만 조선 성립 (준왕을 몰아내고 왕위에 오름)", wiki: "위만" },
       { no: 3, eraId: "era1", name: "우거왕", subEra: "고조선", desc: "한 무제의 침략에 맞서 항전했으나 고조선 멸망", wiki: "우거왕" },
       { no: 4, eraId: "era1", name: "주몽(동명성왕)", subEra: "고구려 초기", desc: "졸본 지역에 고구려 건국", wiki: "동명성왕" },
       { no: 5, eraId: "era1", name: "박혁거세", subEra: "신라 초기", desc: "사로국을 바탕으로 신라 건국", wiki: "박혁거세 거서간" },
 
-      // 2. 삼국 시대 (6~23)
       { no: 6, eraId: "era2", name: "온조", subEra: "백제 초기", desc: "한강 유역 위례성에 백제 건국", wiki: "온조왕" },
       { no: 7, eraId: "era2", name: "고국천왕", subEra: "고구려", desc: "진대법 실시 및 왕위 부자 상속 확립", wiki: "고국천왕" },
       { no: 8, eraId: "era2", name: "미천왕", subEra: "고구려", desc: "낙랑군 축출로 대동강 유역 확보", wiki: "미천왕" },
@@ -1056,7 +1014,6 @@
       { no: 22, eraId: "era2", name: "김유신", subEra: "신라", desc: "나당 연합군을 이끌고 삼국 통일 전쟁에서 활약", wiki: "김유신" },
       { no: 23, eraId: "era2", name: "연개소문", subEra: "고구려", desc: "대막리지에 올라 당나라의 침략에 강력히 저항", wiki: "연개소문" },
 
-      // 3. 남북국 시대 (24~34)
       { no: 24, eraId: "era3", name: "문무왕", subEra: "통일 신라", desc: "매소성·기벌포 전투 승리로 삼국 통일 완성", wiki: "문무왕" },
       { no: 25, eraId: "era3", name: "신문왕", subEra: "통일 신라", desc: "관료전 지급, 녹읍 폐지, 국학 설립으로 왕권 강화", wiki: "신문왕" },
       { no: 26, eraId: "era3", name: "원효", subEra: "통일 신라", desc: "아미타 신앙을 통한 불교 대중화, 일심·화쟁 사상", wiki: "원효" },
@@ -1069,7 +1026,6 @@
       { no: 33, eraId: "era3", name: "무왕", subEra: "발해", desc: "당나라와 대립, 장문휴를 보내 산둥반도(덩저우) 공격", wiki: "발해 무왕" },
       { no: 34, eraId: "era3", name: "선왕", subEra: "발해", desc: "영토를 크게 넓혀 '해동성국'이라 불리는 전성기 이룸", wiki: "발해 선왕" },
 
-      // 4. 고려 시대 (35~54)
       { no: 35, eraId: "era4", name: "왕건", subEra: "고려 초기", desc: "고려 건국 및 후삼국 통일, 훈요 10조 남김", wiki: "고려 태조" },
       { no: 36, eraId: "era4", name: "광종", subEra: "고려", desc: "노비안검법 실시, 쌍기의 건의로 과거제 도입", wiki: "고려 광종" },
       { no: 37, eraId: "era4", name: "성종", subEra: "고려", desc: "최승로의 시무 28조 수용, 지방 12목 설치", wiki: "고려 성종" },
@@ -1091,7 +1047,6 @@
       { no: 53, eraId: "era4", name: "최무선", subEra: "고려 말", desc: "화통도감 설치, 화약 무기 개발로 진포 대첩 승리", wiki: "최무선" },
       { no: 54, eraId: "era4", name: "정몽주", subEra: "고려 말", desc: "고려 왕조에 끝까지 충절을 지킨 성리학자 (선죽교 피살)", wiki: "정몽주" },
 
-      // 5. 조선 전기 (55~69)
       { no: 55, eraId: "era5", name: "이성계", subEra: "조선 초기", desc: "위화도 회군으로 실권 장악, 조선 건국", wiki: "조선 태조" },
       { no: 56, eraId: "era5", name: "정도전", subEra: "조선 초기", desc: "조선 건국 설계 주도, '조선경국전' 편찬", wiki: "정도전" },
       { no: 57, eraId: "era5", name: "태종", subEra: "조선 초기", desc: "사병 혁파와 6조 직계제 실시로 왕권 강화", wiki: "조선 태종" },
@@ -1108,7 +1063,6 @@
       { no: 68, eraId: "era5", name: "이황", subEra: "조선 전기", desc: "조선 성리학 발전, 주리론(이기호발설), 도산서원", wiki: "이황" },
       { no: 69, eraId: "era5", name: "이이", subEra: "조선 전기", desc: "조선 성리학 발전, 주기론, 십만양병설 주장", wiki: "이이" },
 
-      // 6. 조선 후기 (70~84)
       { no: 70, eraId: "era6", name: "이순신", subEra: "조선 중기(전란)", desc: "임진왜란 때 한산도 대첩, 명량 대첩 승리", wiki: "이순신" },
       { no: 71, eraId: "era6", name: "권율", subEra: "조선 중기(전란)", desc: "임진왜란 3대 대첩 중 하나인 행주대첩 승리", wiki: "권율" },
       { no: 72, eraId: "era6", name: "류성룡", subEra: "조선 중기(전란)", desc: "임진왜란 전시 영의정, 전란 기록서 '징비록' 저술", wiki: "류성룡" },
@@ -1125,7 +1079,6 @@
       { no: 83, eraId: "era6", name: "신윤복", subEra: "조선 후기", desc: "양반과 부녀자의 풍속 및 도시 생활상을 섬세하게 묘사", wiki: "신윤복" },
       { no: 84, eraId: "era6", name: "김정희", subEra: "조선 후기", desc: "독창적 서체인 추사체 창안, 걸작 '세한도' 제작", wiki: "김정희" },
 
-      // 7. 개항기 ~ 대한제국 (85~92)
       { no: 85, eraId: "era7", name: "흥선대원군", subEra: "개항기 이전", desc: "경복궁 중건, 서원 철폐, 통상 수교 거부 정책", wiki: "흥선대원군" },
       { no: 86, eraId: "era7", name: "김홍집", subEra: "개항기", desc: "제2차 수신사로 '조선책략' 유포, 이후 갑오개혁 내각 주도", wiki: "김홍집" },
       { no: 87, eraId: "era7", name: "김옥균", subEra: "개항기", desc: "급진 개화파의 중심 인물로 1884년 갑신정변 주도", wiki: "김옥균" },
@@ -1135,7 +1088,6 @@
       { no: 91, eraId: "era7", name: "이완용", subEra: "대한제국 말기", desc: "1905년 을사늑약 체결에 협조한 대표적 을사오적 친일파", wiki: "이완용" },
       { no: 92, eraId: "era7", name: "고종", subEra: "대한제국", desc: "1897년 대한제국 선포 및 구본신참의 광무개혁 추진", wiki: "고종 (대한제국)" },
 
-      // 8. 일제강점기 ~ 현대 (93~100)
       { no: 93, eraId: "era8", name: "유관순", subEra: "일제강점기", desc: "1919년 3·1 운동 및 천안 아우내 장터 만세 운동 주도", wiki: "유관순" },
       { no: 94, eraId: "era8", name: "안창호", subEra: "일제강점기", desc: "비밀 결사 신민회 조직, 평양 대성학교 설립", wiki: "안창호" },
       { no: 95, eraId: "era8", name: "신채호", subEra: "일제강점기", desc: "'조선상고사' 저술, 조선혁명선언 집필 등 민족주의 역사학 확립", wiki: "신채호" },
@@ -1145,8 +1097,6 @@
       { no: 99, eraId: "era8", name: "이승만", subEra: "현대", desc: "1948년 수립된 대한민국의 초대 대통령", wiki: "이승만" },
       { no: 100, eraId: "era8", name: "김대중", subEra: "현대", desc: "대한민국 제15대 대통령, 2000년 6·15 남북 공동 선언 발표", wiki: "김대중" },
 
-      // ==================== 추가 인물 67명 (101~167) ====================
-      // 삼국 시대 추가
       { no: 101, eraId: "era2", name: "유리왕", subEra: "고구려", desc: "황조가를 지은 고구려 제2대 왕", wiki: "유리명왕" },
       { no: 102, eraId: "era2", name: "태조왕", subEra: "고구려", desc: "옥저를 정복하고 고구려의 세력 확대", wiki: "태조대왕" },
       { no: 103, eraId: "era2", name: "동천왕", subEra: "고구려", desc: "위나라의 침입을 받은 고구려의 왕", wiki: "동천왕" },
@@ -1159,7 +1109,6 @@
       { no: 110, eraId: "era2", name: "호동왕자", subEra: "고구려", desc: "낙랑국의 자명고 설화와 관련된 왕자", wiki: "호동" },
       { no: 111, eraId: "era2", name: "김알지", subEra: "신라", desc: "신라 김씨 왕실의 시조로 전해지는 인물", wiki: "김알지" },
 
-      // 남북국·후삼국 시대 추가
       { no: 112, eraId: "era3", name: "설총", subEra: "통일 신라", desc: "이두를 정리하고 유학 발전에 기여", wiki: "설총" },
       { no: 113, eraId: "era3", name: "강수", subEra: "통일 신라", desc: "외교 문서 작성에 뛰어났던 문장가", wiki: "강수 (신라)" },
       { no: 114, eraId: "era3", name: "궁예", subEra: "후삼국 시대", desc: "후고구려를 건국", wiki: "궁예" },
@@ -1167,7 +1116,6 @@
       { no: 116, eraId: "era3", name: "대무예", subEra: "발해", desc: "발해의 제2대 왕으로 영토 확장", wiki: "발해 무왕" },
       { no: 117, eraId: "era3", name: "문왕", subEra: "발해", desc: "당과 교류하고 발해의 발전에 기여", wiki: "발해 문왕" },
 
-      // 고려 시대 추가
       { no: 118, eraId: "era4", name: "혜종", subEra: "고려", desc: "고려 제2대 왕", wiki: "고려 혜종" },
       { no: 119, eraId: "era4", name: "문종", subEra: "고려", desc: "고려의 문화와 경제 발전을 이끈 왕", wiki: "고려 문종" },
       { no: 120, eraId: "era4", name: "예종", subEra: "고려", desc: "국학에 양현고를 설치하는 등 교육 발전에 힘씀", wiki: "고려 예종" },
@@ -1183,7 +1131,6 @@
       { no: 130, eraId: "era4", name: "만적", subEra: "고려", desc: "노비 신분 해방을 위해 봉기를 계획", wiki: "만적" },
       { no: 131, eraId: "era4", name: "망이", subEra: "고려", desc: "망이·망소이의 난을 주도", wiki: "망이" },
 
-      // 조선 전기 추가
       { no: 132, eraId: "era5", name: "김시습", subEra: "조선", desc: "《금오신화》를 저술한 학자이자 문인", wiki: "김시습" },
       { no: 133, eraId: "era5", name: "신사임당", subEra: "조선", desc: "그림과 글씨에 뛰어났던 여성 예술가", wiki: "신사임당" },
       { no: 134, eraId: "era5", name: "황진이", subEra: "조선", desc: "뛰어난 시조를 남긴 여성 문인", wiki: "황진이" },
@@ -1199,7 +1146,6 @@
       { no: 144, eraId: "era5", name: "김종직", subEra: "조선", desc: "사림파의 성장에 기여한 학자", wiki: "김종직" },
       { no: 145, eraId: "era5", name: "김일손", subEra: "조선", desc: "사림파 학자로 무오사화 때 희생", wiki: "김일손" },
 
-      // 조선 후기 추가
       { no: 146, eraId: "era6", name: "신립", subEra: "조선", desc: "임진왜란 때 충주 탄금대 전투에서 활약", wiki: "신립" },
       { no: 147, eraId: "era6", name: "원균", subEra: "조선", desc: "임진왜란 당시 조선 수군의 장수", wiki: "원균" },
       { no: 148, eraId: "era6", name: "논개", subEra: "조선", desc: "임진왜란 때 왜장을 끌어안고 순국", wiki: "논개" },
@@ -1215,18 +1161,201 @@
       { no: 158, eraId: "era6", name: "최시형", subEra: "조선", desc: "동학의 2대 교주", wiki: "최시형" },
       { no: 159, eraId: "era6", name: "김삿갓", subEra: "조선", desc: "풍자적인 시를 남긴 방랑 시인", wiki: "김병연" },
 
-      // 개항기 ~ 대한제국 추가
       { no: 160, eraId: "era7", name: "최익현", subEra: "개항기", desc: "을사늑약에 반대하고 항일 의병운동 전개", wiki: "최익현" },
       { no: 161, eraId: "era7", name: "서재필", subEra: "개항기", desc: "독립신문을 창간하고 독립협회 활동", wiki: "서재필" },
       { no: 162, eraId: "era7", name: "민영환", subEra: "대한제국", desc: "을사늑약에 항거하여 자결", wiki: "민영환" },
 
-      // 일제강점기 ~ 현대 추가
       { no: 163, eraId: "era8", name: "이회영", subEra: "일제강점기", desc: "신흥무관학교 설립에 기여한 독립운동가", wiki: "이회영" },
       { no: 164, eraId: "era8", name: "손병희", subEra: "일제강점기", desc: "3·1 운동 민족대표 33인 중 한 명", wiki: "손병희" },
       { no: 165, eraId: "era8", name: "방정환", subEra: "일제강점기", desc: "어린이날 제정과 어린이 인권 향상에 기여", wiki: "방정환" },
       { no: 166, eraId: "era8", name: "이봉창", subEra: "일제강점기", desc: "일본 도쿄에서 일본 국왕을 대상으로 의거", wiki: "이봉창" },
       { no: 167, eraId: "era8", name: "나석주", subEra: "일제강점기", desc: "동양척식주식회사와 조선식산은행에 의거", wiki: "나석주" }
     ];
+
+    // ==================== 역사 인물 신분·역할별 인스타 기본 프로필 SVG ====================
+    function getPersonRoleType(person) {
+      const name = person.name || "";
+      const desc = person.desc || "";
+      const eraId = person.eraId || "";
+
+      // 여성 인물 (전근대 vs 근현대)
+      if (name === "유관순") return "modern_woman";
+      if (["선덕여왕"].includes(name)) return "king";
+      if (["평강공주", "신사임당", "황진이", "허난설헌", "논개", "김만덕", "장희빈"].includes(name)) {
+        return "woman";
+      }
+
+      // 승려
+      if (["원효", "의상", "혜초", "의천", "지눌", "묘청", "일연", "신돈"].includes(name)) {
+        return "monk";
+      }
+
+      // 노비 · 천민 · 농민 봉기
+      if (["만적", "망이", "전봉준", "장영실"].includes(name)) {
+        return "sangtu";
+      }
+
+      // 왕 · 황제 · 건국 시조 · 왕자
+      if (
+        name.endsWith("왕") || name.endsWith("대왕") || name.endsWith("여왕") ||
+        name.endsWith("종") || name.endsWith("조") || name.includes("군") ||
+        ["단군왕검", "위만", "주몽(동명성왕)", "박혁거세", "온조", "비류", "대조영", "대무예", "왕건", "이성계", "궁예", "견훤", "호동왕자", "김알지", "김춘추"].includes(name)
+      ) {
+        return "king";
+      }
+
+      // 장군 · 무신 · 독립군
+      if (
+        desc.includes("장군") || desc.includes("전투") || desc.includes("대첩") ||
+        desc.includes("무신") || desc.includes("독립군") || desc.includes("의거") ||
+        ["계백", "김유신", "연개소문", "장보고", "서희", "강감찬", "윤관", "최충헌", "최우", "김윤후", "최무선", "최영", "신숭겸", "배중손", "남이", "최윤덕", "김종서", "이순신", "권율", "신립", "원균", "김좌진", "홍범도"].includes(name)
+      ) {
+        return "general";
+      }
+
+      // 개항기 ~ 현대 인물 (정장/근대 실루엣)
+      if (eraId === "era8" || eraId === "era7") {
+        return "modern";
+      }
+
+      // 나머지 고려·조선 학자 / 문인 / 실학자 / 양반 -> 갓(흑립)
+      if (eraId === "era5" || eraId === "era6" || eraId === "era4") {
+        return "yangban";
+      }
+
+      // 초기 시대 기본 -> 상투 실루엣
+      return "sangtu";
+    }
+
+    function getHistoricalAvatarSVG(person) {
+      const role = getPersonRoleType(person);
+      const bodyColor = "#9aa3af"; // 인스타그램 기본 프로필 톤
+      const bgTop = "#e2e6ec";
+      const bgBottom = "#cfd5de";
+
+      const commonDefs = `
+        <defs>
+          <linearGradient id="igBg-${person.no}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${bgTop}"/>
+            <stop offset="100%" stop-color="${bgBottom}"/>
+          </linearGradient>
+        </defs>
+        <rect width="240" height="300" fill="url(#igBg-${person.no})"/>
+      `;
+
+      const standardBody = `<path d="M22 300 C24 222, 68 196, 120 196 C172 196, 216 222, 218 300 Z" fill="${bodyColor}"/>`;
+      const standardHead = `<circle cx="120" cy="136" r="46" fill="${bodyColor}"/>`;
+
+      let content = "";
+
+      if (role === "king") {
+        // 왕: 익선관(앞은 낮고 뒤는 높으며 양쪽 날개가 달린 관) + 곤룡포 어깨
+        content = `
+          ${standardBody}
+          <path d="M90 198 L120 232 L150 198" fill="none" stroke="${bgTop}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="120" cy="144" r="43" fill="${bodyColor}"/>
+          <!-- 익선관 본체 -->
+          <path d="M77 120 L77 100 C77 82, 92 78, 120 78 C148 78, 163 82, 163 100 L163 120 Z" fill="#6b7280"/>
+          <path d="M84 92 L84 72 C84 58, 98 52, 120 52 C142 52, 156 58, 156 72 L156 92 Z" fill="#525866"/>
+          <!-- 익선관 양쪽 뿔(날개) -->
+          <path d="M84 74 C66 64, 58 48, 66 42 C74 37, 86 52, 92 66 Z" fill="#525866"/>
+          <path d="M156 74 C174 64, 182 48, 174 42 C166 37, 154 52, 148 66 Z" fill="#525866"/>
+          <!-- 이마 장식 -->
+          <rect x="75" y="114" width="90" height="8" rx="4" fill="#4b5563"/>
+        `;
+      } else if (role === "yangban") {
+        // 양반: 전통 갓(흑립) + 도포 깃
+        content = `
+          ${standardBody}
+          <path d="M92 198 L120 228 L148 198" fill="none" stroke="${bgTop}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="120" cy="148" r="41" fill="${bodyColor}"/>
+          <!-- 갓 챙 (양태) -->
+          <ellipse cx="120" cy="112" rx="92" ry="18" fill="#525866"/>
+          <!-- 갓 모자 (총모자) -->
+          <path d="M86 112 L90 56 C90 48, 102 44, 120 44 C138 44, 150 48, 150 56 L154 112 Z" fill="#4b5563"/>
+          <ellipse cx="120" cy="112" rx="34" ry="7" fill="#3f4652"/>
+          <!-- 갓끈 -->
+          <path d="M92 124 Q120 202 148 124" fill="none" stroke="#6b7280" stroke-width="4"/>
+        `;
+      } else if (role === "general") {
+        // 장군: 전통 투구 + 갑옷 어깨
+        content = `
+          <path d="M16 300 C20 220, 62 192, 120 192 C178 192, 220 220, 224 300 Z" fill="${bodyColor}"/>
+          <path d="M40 218 Q120 250 200 218" fill="none" stroke="${bgTop}" stroke-width="6"/>
+          <circle cx="120" cy="144" r="42" fill="${bodyColor}"/>
+          <!-- 투구 본체 -->
+          <path d="M74 128 C74 84, 94 64, 120 64 C146 64, 166 84, 166 128 Z" fill="#525866"/>
+          <!-- 투구 꼭대기 장식 -->
+          <rect x="115" y="42" width="10" height="24" rx="4" fill="#4b5563"/>
+          <path d="M120 44 C100 32, 86 42, 88 54 C96 48, 108 46, 120 48 C132 46, 144 48, 152 54 C154 42, 140 32, 120 44 Z" fill="#6b7280"/>
+          <!-- 투구 드림(목가리개) -->
+          <path d="M68 126 L84 126 L80 176 L62 172 Z" fill="#6b7280"/>
+          <path d="M172 126 L156 126 L160 176 L178 172 Z" fill="#6b7280"/>
+          <rect x="70" y="122" width="100" height="8" rx="4" fill="#4b5563"/>
+        `;
+      } else if (role === "monk") {
+        // 승려: 민머리 + 가사(대각선 옷깃)
+        content = `
+          ${standardBody}
+          <path d="M66 208 L156 300" stroke="${bgTop}" stroke-width="8"/>
+          <circle cx="120" cy="138" r="46" fill="${bodyColor}"/>
+          <!-- 머리 상단 반사광 -->
+          <path d="M98 106 C108 98, 126 97, 138 102" fill="none" stroke="${bgTop}" stroke-width="4" stroke-linecap="round"/>
+        `;
+      } else if (role === "woman") {
+        // 전근대 여성: 단아한 쪽머리 + 비녀 + 저고리 깃
+        content = `
+          ${standardBody}
+          <path d="M96 198 L120 224 L144 198" fill="none" stroke="${bgTop}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- 쪽머리(뒤쪽) -->
+          <circle cx="120" cy="84" r="22" fill="#6b7280"/>
+          <rect x="86" y="81" width="68" height="5" rx="2.5" fill="#4b5563"/>
+          <!-- 머리 -->
+          <path d="M74 136 C74 102, 92 88, 120 88 C148 88, 166 102, 166 136 Z" fill="#6b7280"/>
+          <circle cx="120" cy="142" r="42" fill="${bodyColor}"/>
+          <!-- 가르마 앞머리 실루엣 -->
+          <path d="M78 138 C82 108, 102 98, 120 98 C138 98, 158 108, 162 138 C146 116, 132 110, 120 112 C108 110, 94 116, 78 138 Z" fill="#6b7280"/>
+        `;
+      } else if (role === "modern_woman") {
+        // 근현대 여성 (유관순): 단정한 가르마 묶음머리
+        content = `
+          ${standardBody}
+          <path d="M96 198 L120 226 L144 198" fill="none" stroke="${bgTop}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="120" cy="176" r="14" fill="#6b7280"/>
+          <circle cx="120" cy="140" r="43" fill="${bodyColor}"/>
+          <path d="M76 142 C76 102, 96 90, 120 90 C144 90, 164 102, 164 142 C152 118, 136 110, 120 112 C104 110, 88 118, 76 142 Z" fill="#6b7280"/>
+        `;
+      } else if (role === "modern") {
+        // 개항기~현대: 단정한 머리 + 양복/두루마기 깃
+        content = `
+          ${standardBody}
+          <path d="M96 198 L120 246 L144 198" fill="none" stroke="${bgTop}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M120 202 L114 252 L120 264 L126 252 Z" fill="${bgTop}"/>
+          <circle cx="120" cy="140" r="43" fill="${bodyColor}"/>
+          <!-- 정갈한 머리 -->
+          <path d="M76 132 C76 96, 98 86, 122 86 C148 86, 164 100, 164 132 C154 112, 136 106, 118 108 C98 108, 84 116, 76 132 Z" fill="#6b7280"/>
+        `;
+      } else {
+        // 노비 / 평민 / 상투: 머리 위 상투 + 망건
+        content = `
+          ${standardBody}
+          <circle cx="120" cy="144" r="44" fill="${bodyColor}"/>
+          <!-- 상투 -->
+          <ellipse cx="120" cy="88" rx="14" ry="20" fill="#6b7280"/>
+          <!-- 머리띠/망건 -->
+          <path d="M79 124 Q120 112 161 124" fill="none" stroke="#525866" stroke-width="7" stroke-linecap="round"/>
+        `;
+      }
+
+      return `
+        <div class="ig-avatar">
+          <svg viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="기본 인물 프로필">
+            ${commonDefs}
+            ${content}
+          </svg>
+        </div>
+      `;
+    }
 
     // ==================== 상태 관리 ====================
     let completedIds = new Set();
@@ -1237,7 +1366,7 @@
     const imageCache = new Map();
 
     // 타이머 상태
-    const QUIZ_TIME_LIMIT = 10000; // 10초 (밀리초)
+    const QUIZ_TIME_LIMIT = 10000;
     let timerRafId = null;
     let timerStartTime = 0;
 
@@ -1295,7 +1424,6 @@
         const remaining = Math.max(0, QUIZ_TIME_LIMIT - elapsed);
         const ratio = remaining / QUIZ_TIME_LIMIT;
 
-        // 왼쪽에서 오른쪽으로 줄어듦 (transform-origin: right center)
         timerFill.style.transform = `scaleX(${ratio})`;
         timerSecText.textContent = `${(remaining / 1000).toFixed(1)}초`;
 
@@ -1332,7 +1460,7 @@
       return result;
     }
 
-    // ==================== 위키백과 초상화·사진 다중 조회 (깨짐 방지) ====================
+    // ==================== 위키백과 초상화·사진 다중 조회 ====================
     async function fetchWikiThumbnail(lang, title) {
       try {
         const url = `https://${lang}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(title)}&prop=pageimages&format=json&pithumbsize=500&redirects=1&origin=*`;
@@ -1357,15 +1485,10 @@
         return imageCache.get(cacheKey);
       }
 
-      // 1순위: 한국어 위키백과 지정 제목
       let imgUrl = await fetchWikiThumbnail("ko", wikiTitle);
-
-      // 2순위: 한국어 위키백과 인물명
       if (!imgUrl && fallbackName && fallbackName !== wikiTitle) {
         imgUrl = await fetchWikiThumbnail("ko", fallbackName);
       }
-
-      // 3순위: 영어 위키백과 제목 fallback
       if (!imgUrl && fallbackName) {
         imgUrl = await fetchWikiThumbnail("en", fallbackName);
       }
@@ -1457,32 +1580,6 @@
       }, 3250);
     }
 
-    // ==================== 초상화 렌더링 헬퍼 ====================
-    function renderQuizMysteryPortrait(subEra) {
-      quizPortraitContainer.innerHTML = `
-        <div class="portrait-fallback">
-          <div class="fallback-seal">?</div>
-          <div class="fallback-name">누구일까요?</div>
-          <div class="fallback-era">${subEra}</div>
-        </div>
-      `;
-    }
-
-    function getFallbackHTML(name, subEra) {
-      const firstChar = name.charAt(0);
-      return `
-        <div class="portrait-fallback">
-          <div class="fallback-seal">${firstChar}</div>
-          <div class="fallback-name">${name}</div>
-          <div class="fallback-era">${subEra}</div>
-        </div>
-      `;
-    }
-
-    function renderFallbackPortrait(person) {
-      portraitContainer.innerHTML = getFallbackHTML(person.name, person.subEra);
-    }
-
     // ==================== 선택된 시대의 랜덤 인물 퀴즈 열기 ====================
     function openQuizForEra(era) {
       const candidates = getRemainingByEra(era.id);
@@ -1491,14 +1588,14 @@
       const targetPerson = candidates[Math.floor(Math.random() * candidates.length)];
       currentPerson = targetPerson;
 
-      // 퀴즈 화면 좌측 초상화: 먼저 '?' 카드 세팅 후 이름 없이 사진만 로드
-      renderQuizMysteryPortrait(targetPerson.subEra);
+      // 텍스트('누구일까요?') 없이 신분별 인스타 기본 프로필을 먼저 세팅한 뒤 사진이 로드되면 즉시 교체
+      quizPortraitContainer.innerHTML = getHistoricalAvatarSVG(targetPerson);
       fetchPersonImage(targetPerson.wiki, targetPerson.name).then((imgUrl) => {
         if (!imgUrl || !currentPerson || currentPerson.no !== targetPerson.no) return;
 
         const img = document.createElement("img");
         img.src = imgUrl;
-        img.alt = "퀴즈 인물 사진";
+        img.alt = "인물 사진";
         img.referrerPolicy = "no-referrer";
         img.onload = () => {
           if (!currentPerson || currentPerson.no !== targetPerson.no) return;
@@ -1507,7 +1604,7 @@
         };
         img.onerror = () => {
           if (!currentPerson || currentPerson.no !== targetPerson.no) return;
-          renderQuizMysteryPortrait(targetPerson.subEra);
+          quizPortraitContainer.innerHTML = getHistoricalAvatarSVG(targetPerson);
         };
       });
 
@@ -1523,7 +1620,6 @@
       screenSlot.classList.remove("active");
       screenQuiz.classList.add("active");
 
-      // 퀴즈 화면 전환 직후 10초 게이지 시작
       startQuizTimer("⏳ 제한 시간");
     }
 
@@ -1535,7 +1631,6 @@
       btnShowHint.disabled = true;
       btnShowHint.textContent = "힌트 공개됨";
 
-      // 힌트를 누르면 타이머를 다시 10초부터 시작
       startQuizTimer("💡 힌트 제한 시간");
     });
 
@@ -1550,12 +1645,11 @@
       modalPersonName.textContent = targetPerson.name;
       modalAchievementText.textContent = targetPerson.desc;
 
-      // 먼저 전통 초상 그래픽을 기본 세팅 (이미지가 늦거나 실패해도 진행 막힘 없음)
-      renderFallbackPortrait(targetPerson);
+      // 사진이 없으면 정답 모달에서도 신분별 기본 프로필 실루엣 표시
+      portraitContainer.innerHTML = getHistoricalAvatarSVG(targetPerson);
       answerModalBackdrop.classList.add("open");
 
       const imgUrl = await fetchPersonImage(targetPerson.wiki, targetPerson.name);
-      // 대기 중에 다른 인물로 바뀌거나 모달이 닫힌 경우 무시
       if (!imgUrl || !currentPerson || currentPerson.no !== targetPerson.no || !answerModalBackdrop.classList.contains("open")) {
         return;
       }
@@ -1574,9 +1668,8 @@
         portraitContainer.appendChild(caption);
       };
       img.onerror = () => {
-        // 깨진 이미지 대신 안전하게 기본 초상 카드 유지
         if (!currentPerson || currentPerson.no !== targetPerson.no) return;
-        renderFallbackPortrait(targetPerson);
+        portraitContainer.innerHTML = getHistoricalAvatarSVG(targetPerson);
       };
     });
 
@@ -1618,10 +1711,8 @@
       }
     });
 
-    // 버튼 클릭으로 돌림판 실행
     btnSpin.addEventListener("click", spinSlotMachine);
 
-    // 키보드 Space 키로 돌림판 실행 (돌림판 화면이 열려 있을 때만)
     document.addEventListener("keydown", (e) => {
       if (e.code !== "Space") return;
       if (!screenSlot.classList.contains("active")) return;
