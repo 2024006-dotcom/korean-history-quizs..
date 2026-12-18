@@ -411,8 +411,15 @@
       cursor: not-allowed;
     }
 
+    .spin-shortcut-guide {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--ink-gray);
+      font-weight: 700;
+    }
+
     .spin-status-msg {
-      margin-top: 16px;
+      margin-top: 14px;
       min-height: 28px;
       font-size: 1.15rem;
       font-weight: 700;
@@ -427,7 +434,7 @@
       outline: 2px solid var(--brass-gold);
       outline-offset: -12px;
       border-radius: 6px;
-      padding: 36px 40px;
+      padding: 36px 40px 28px;
       box-shadow: 0 18px 40px rgba(34, 27, 22, 0.18);
       position: relative;
     }
@@ -527,9 +534,14 @@
       transition: all 0.2s;
     }
 
-    .btn-hint:hover {
+    .btn-hint:hover:not(:disabled) {
       background: var(--wood-mid);
       color: var(--brass-light);
+    }
+
+    .btn-hint:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .quiz-actions {
@@ -566,6 +578,57 @@
 
     .btn-next:hover {
       transform: translateY(-2px);
+    }
+
+    /* ==================== 10초 제한시간 타이머 게이지 ==================== */
+    .timer-wrapper {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1.5px solid #dfd3bf;
+    }
+
+    .timer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    .timer-sec {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--wood-mid);
+    }
+
+    .timer-sec.urgent {
+      color: var(--seal-red);
+    }
+
+    .timer-track {
+      width: 100%;
+      height: 18px;
+      background: #e2d6c1;
+      border: 2px solid var(--wood-mid);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 6px rgba(34, 27, 22, 0.2);
+    }
+
+    .timer-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--brass-gold) 0%, var(--brass-light) 100%);
+      transform-origin: right center; /* 왼쪽에서 오른쪽으로 줄어듦 */
+      transform: scaleX(1);
+      will-change: transform;
+    }
+
+    .timer-fill.urgent {
+      background: linear-gradient(90deg, var(--seal-red) 0%, #e04f4f 100%);
     }
 
     /* ==================== 3. 정답 팝업 모달 (족자 & 인물 초상화) ==================== */
@@ -832,6 +895,7 @@
         </div>
 
         <button class="btn-spin" id="btnSpin">돌림판 돌리기</button>
+        <div class="spin-shortcut-guide">마우스 클릭 또는 키보드 [Space] 키로 돌릴 수 있습니다</div>
         <div class="spin-status-msg" id="spinStatusMsg"></div>
       </div>
     </section>
@@ -859,13 +923,24 @@
         </div>
 
         <div class="hint-area">
-          <div class="hint-text" id="hintDisplay">초성 힌트: (버튼을 누르면 초성이 공개됩니다)</div>
+          <div class="hint-text" id="hintDisplay">초성 힌트: (버튼을 누르면 초성이 공개되고 타이머가 10초부터 다시 시작됩니다)</div>
           <button class="btn-hint" id="btnShowHint">초성 힌트 보기</button>
         </div>
 
         <div class="quiz-actions">
           <button class="btn-back" id="btnBackToSlot">돌림판으로 돌아가기</button>
           <button class="btn-next" id="btnShowAnswer">다음 (정답 확인) ▶</button>
+        </div>
+
+        <!-- 10초 제한시간 게이지 -->
+        <div class="timer-wrapper">
+          <div class="timer-header">
+            <span id="timerLabel">⏳ 제한 시간</span>
+            <span class="timer-sec" id="timerSecText">10.0초</span>
+          </div>
+          <div class="timer-track">
+            <div class="timer-fill" id="timerFill"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1045,6 +1120,11 @@
     const ITEM_HEIGHT = 90;
     const imageCache = new Map();
 
+    // 타이머 상태
+    const QUIZ_TIME_LIMIT = 10000; // 10초 (밀리초)
+    let timerRafId = null;
+    let timerStartTime = 0;
+
     // DOM 요소
     const eraStatusBar = document.getElementById("eraStatusBar");
     const totalRemainingBadge = document.getElementById("totalRemainingBadge");
@@ -1064,6 +1144,10 @@
     const btnBackToSlot = document.getElementById("btnBackToSlot");
     const btnShowAnswer = document.getElementById("btnShowAnswer");
 
+    const timerLabel = document.getElementById("timerLabel");
+    const timerSecText = document.getElementById("timerSecText");
+    const timerFill = document.getElementById("timerFill");
+
     const answerModalBackdrop = document.getElementById("answerModalBackdrop");
     const portraitContainer = document.getElementById("portraitContainer");
     const modalSubEra = document.getElementById("modalSubEra");
@@ -1071,6 +1155,49 @@
     const modalAchievementText = document.getElementById("modalAchievementText");
     const btnCloseModal = document.getElementById("btnCloseModal");
     const btnResetAll = document.getElementById("btnResetAll");
+
+    // ==================== 10초 타이머 게이지 제어 ====================
+    function stopQuizTimer() {
+      if (timerRafId !== null) {
+        cancelAnimationFrame(timerRafId);
+        timerRafId = null;
+      }
+    }
+
+    function startQuizTimer(customLabel = "⏳ 제한 시간") {
+      stopQuizTimer();
+      timerStartTime = performance.now();
+      timerLabel.textContent = customLabel;
+      timerSecText.classList.remove("urgent");
+      timerFill.classList.remove("urgent");
+      timerFill.style.transform = "scaleX(1)";
+      timerSecText.textContent = "10.0초";
+
+      function tick(now) {
+        const elapsed = now - timerStartTime;
+        const remaining = Math.max(0, QUIZ_TIME_LIMIT - elapsed);
+        const ratio = remaining / QUIZ_TIME_LIMIT;
+
+        // 왼쪽에서 오른쪽으로 줄어듦 (transform-origin: right center)
+        timerFill.style.transform = `scaleX(${ratio})`;
+        timerSecText.textContent = `${(remaining / 1000).toFixed(1)}초`;
+
+        if (remaining <= 3000) {
+          timerSecText.classList.add("urgent");
+          timerFill.classList.add("urgent");
+        }
+
+        if (remaining > 0) {
+          timerRafId = requestAnimationFrame(tick);
+        } else {
+          timerRafId = null;
+          timerLabel.textContent = "⏰ 시간 종료!";
+          timerSecText.textContent = "0.0초";
+        }
+      }
+
+      timerRafId = requestAnimationFrame(tick);
+    }
 
     // ==================== 한글 초성 추출 유틸리티 ====================
     function getInitialConsonants(str) {
@@ -1088,27 +1215,46 @@
       return result;
     }
 
-    // ==================== 위키백과 초상화·사진 자동 조회 ====================
-    async function fetchPersonImage(wikiTitle) {
-      if (imageCache.has(wikiTitle)) {
-        return imageCache.get(wikiTitle);
-      }
+    // ==================== 위키백과 초상화·사진 다중 조회 (깨짐 방지) ====================
+    async function fetchWikiThumbnail(lang, title) {
       try {
-        const url = `https://ko.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(wikiTitle)}&prop=pageimages&format=json&pithumbsize=500&origin=*`;
+        const url = `https://${lang}.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(title)}&prop=pageimages&format=json&pithumbsize=500&redirects=1&origin=*`;
         const res = await fetch(url);
+        if (!res.ok) return null;
         const data = await res.json();
+        if (!data.query || !data.query.pages) return null;
         const pages = data.query.pages;
         const pageId = Object.keys(pages)[0];
         if (pageId !== "-1" && pages[pageId].thumbnail && pages[pageId].thumbnail.source) {
-          const imgUrl = pages[pageId].thumbnail.source;
-          imageCache.set(wikiTitle, imgUrl);
-          return imgUrl;
+          return pages[pageId].thumbnail.source;
         }
       } catch (e) {
-        console.warn("이미지 로딩 실패, 기본 초상 카드로 대체:", wikiTitle);
+        return null;
       }
-      imageCache.set(wikiTitle, null);
       return null;
+    }
+
+    async function fetchPersonImage(wikiTitle, fallbackName) {
+      const cacheKey = `${wikiTitle}|${fallbackName}`;
+      if (imageCache.has(cacheKey)) {
+        return imageCache.get(cacheKey);
+      }
+
+      // 1순위: 한국어 위키백과 지정 제목
+      let imgUrl = await fetchWikiThumbnail("ko", wikiTitle);
+
+      // 2순위: 한국어 위키백과 인물명
+      if (!imgUrl && fallbackName && fallbackName !== wikiTitle) {
+        imgUrl = await fetchWikiThumbnail("ko", fallbackName);
+      }
+
+      // 3순위: 영어 위키백과 제목 fallback
+      if (!imgUrl && fallbackName) {
+        imgUrl = await fetchWikiThumbnail("en", fallbackName);
+      }
+
+      imageCache.set(cacheKey, imgUrl || null);
+      return imgUrl || null;
     }
 
     // ==================== 남은 문제 계산 & 상단 현황판 갱신 ====================
@@ -1143,7 +1289,6 @@
     function buildSlotReel() {
       slotReel.innerHTML = "";
       reelItems = [];
-      // 8개 시대를 여러 바퀴 반복 배치해 부드러운 무한 회전 연출
       const repeats = 14;
       for (let r = 0; r < repeats; r++) {
         ERAS.forEach((era, idx) => {
@@ -1157,7 +1302,6 @@
           slotReel.appendChild(itemDiv);
         });
       }
-      // 초기 중앙 위치 정렬 (1번째 인덱스 시대가 중앙 90px 칸에 오도록)
       slotReel.style.transition = "none";
       slotReel.style.transform = `translateY(0px)`;
     }
@@ -1173,20 +1317,16 @@
       btnSpin.disabled = true;
       spinStatusMsg.textContent = "시대를 추첨하고 있습니다...";
 
-      // 남은 문제가 있는 시대 중 하나를 랜덤 선택
       const chosenEra = availableEras[Math.floor(Math.random() * availableEras.length)];
       const eraIndex = ERAS.findIndex(e => e.id === chosenEra.id);
 
-      // 릴의 뒤쪽 바퀴(예: 10번째 바퀴)에서 해당 시대가 중앙(슬롯 창 두 번째 줄, y=90px)에 멈추도록 계산
       const targetCycle = 10;
       const targetItemIndex = targetCycle * ERAS.length + eraIndex;
-      // 슬롯 창 높이가 270px(3칸)이므로, targetItemIndex가 가운데 칸(top: 90px)에 오려면:
       const targetTranslateY = -(targetItemIndex * ITEM_HEIGHT - ITEM_HEIGHT);
 
-      // 리셋 후 애니메이션 시작
       slotReel.style.transition = "none";
       slotReel.style.transform = `translateY(-${eraIndex * ITEM_HEIGHT}px)`;
-      void slotReel.offsetWidth; // 강제 리플로우
+      void slotReel.offsetWidth;
 
       slotReel.style.transition = "transform 3.2s cubic-bezier(0.12, 0.85, 0.18, 1)";
       slotReel.style.transform = `translateY(${targetTranslateY}px)`;
@@ -1207,50 +1347,76 @@
 
       currentPerson = candidates[Math.floor(Math.random() * candidates.length)];
 
-      // 이미지 미리 백그라운드 로딩 시작
-      fetchPersonImage(currentPerson.wiki);
+      // 이미지 미리 백그라운드 로딩
+      fetchPersonImage(currentPerson.wiki, currentPerson.name);
 
       quizEraBadge.textContent = `시대: ${era.name}`;
       quizNumBadge.textContent = `인물 번호 #${currentPerson.no}`;
       quizRemainInEraBadge.textContent = `이 시대 남은 인물: ${candidates.length}명`;
       quizQuestionText.textContent = `“ ${currentPerson.desc} ”`;
 
-      hintDisplay.textContent = "초성 힌트: (버튼을 누르면 초성이 공개됩니다)";
+      hintDisplay.textContent = "초성 힌트: (버튼을 누르면 초성이 공개되고 타이머가 10초부터 다시 시작됩니다)";
       btnShowHint.disabled = false;
       btnShowHint.textContent = "초성 힌트 보기";
 
       screenSlot.classList.remove("active");
       screenQuiz.classList.add("active");
+
+      // 퀴즈 화면 전환 직후 10초 게이지 시작
+      startQuizTimer("⏳ 제한 시간");
     }
 
-    // ==================== 초성 힌트 표시 ====================
+    // ==================== 초성 힌트 표시 (타이머 10초 재시작 포함) ====================
     btnShowHint.addEventListener("click", () => {
       if (!currentPerson) return;
       const initials = getInitialConsonants(currentPerson.name);
       hintDisplay.textContent = `초성 힌트: 【 ${initials} 】`;
       btnShowHint.disabled = true;
       btnShowHint.textContent = "힌트 공개됨";
+
+      // 힌트를 누르면 타이머를 다시 10초부터 시작
+      startQuizTimer("💡 힌트 제한 시간");
     });
 
     // ==================== 정답 팝업 모달 표시 ====================
     btnShowAnswer.addEventListener("click", async () => {
       if (!currentPerson) return;
 
-      modalSubEra.textContent = currentPerson.subEra;
-      modalPersonName.textContent = currentPerson.name;
-      modalAchievementText.textContent = currentPerson.desc;
+      const targetPerson = currentPerson;
+      stopQuizTimer();
 
-      // 먼저 전통 초상 그래픽을 기본 세팅한 뒤 위키 이미지가 있으면 교체
-      renderFallbackPortrait(currentPerson);
+      modalSubEra.textContent = targetPerson.subEra;
+      modalPersonName.textContent = targetPerson.name;
+      modalAchievementText.textContent = targetPerson.desc;
+
+      // 먼저 전통 초상 그래픽을 기본 세팅 (이미지가 늦거나 실패해도 진행 막힘 없음)
+      renderFallbackPortrait(targetPerson);
       answerModalBackdrop.classList.add("open");
 
-      const imgUrl = await fetchPersonImage(currentPerson.wiki);
-      if (imgUrl && currentPerson) {
-        portraitContainer.innerHTML = `
-          <img src="${imgUrl}" alt="${currentPerson.name} 초상화" onerror="this.parentElement.innerHTML = getFallbackHTML('${currentPerson.name}', '${currentPerson.subEra}')" />
-          <div class="portrait-caption">${currentPerson.name} (${currentPerson.subEra})</div>
-        `;
+      const imgUrl = await fetchPersonImage(targetPerson.wiki, targetPerson.name);
+      // 대기 중에 다른 인물로 바뀌거나 모달이 닫힌 경우 무시
+      if (!imgUrl || !currentPerson || currentPerson.no !== targetPerson.no || !answerModalBackdrop.classList.contains("open")) {
+        return;
       }
+
+      const img = document.createElement("img");
+      img.src = imgUrl;
+      img.alt = `${targetPerson.name} 초상화`;
+      img.referrerPolicy = "no-referrer";
+      img.onload = () => {
+        if (!currentPerson || currentPerson.no !== targetPerson.no) return;
+        portraitContainer.innerHTML = "";
+        portraitContainer.appendChild(img);
+        const caption = document.createElement("div");
+        caption.className = "portrait-caption";
+        caption.textContent = `${targetPerson.name} (${targetPerson.subEra})`;
+        portraitContainer.appendChild(caption);
+      };
+      img.onerror = () => {
+        // 깨진 이미지 대신 안전하게 기본 초상 카드 유지
+        if (!currentPerson || currentPerson.no !== targetPerson.no) return;
+        renderFallbackPortrait(targetPerson);
+      };
     });
 
     function getFallbackHTML(name, subEra) {
@@ -1270,6 +1436,7 @@
 
     // ==================== 팝업 닫기 -> 완료 처리 후 돌림판 복귀 ====================
     btnCloseModal.addEventListener("click", () => {
+      stopQuizTimer();
       if (currentPerson) {
         completedIds.add(currentPerson.no);
         currentPerson = null;
@@ -1283,6 +1450,7 @@
 
     // 돌림판으로 그냥 돌아가기 (문제 소진 안 함)
     btnBackToSlot.addEventListener("click", () => {
+      stopQuizTimer();
       currentPerson = null;
       screenQuiz.classList.remove("active");
       screenSlot.classList.add("active");
@@ -1293,6 +1461,7 @@
     // 전체 초기화
     btnResetAll.addEventListener("click", () => {
       if (confirm("지금까지 푼 기록을 모두 초기화하고 100명 전체를 다시 시작할까요?")) {
+        stopQuizTimer();
         completedIds.clear();
         currentPerson = null;
         answerModalBackdrop.classList.remove("open");
@@ -1303,7 +1472,19 @@
       }
     });
 
+    // 버튼 클릭으로 돌림판 실행
     btnSpin.addEventListener("click", spinSlotMachine);
+
+    // 키보드 Space 키로 돌림판 실행 (돌림판 화면이 열려 있을 때만)
+    document.addEventListener("keydown", (e) => {
+      if (e.code !== "Space") return;
+      if (!screenSlot.classList.contains("active")) return;
+      if (answerModalBackdrop.classList.contains("open")) return;
+      if (btnSpin.disabled || isSpinning) return;
+
+      e.preventDefault();
+      spinSlotMachine();
+    });
 
     // 초기 실행
     buildSlotReel();
