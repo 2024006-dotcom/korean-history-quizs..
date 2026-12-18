@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>역사탐구반 · 한국사 주요 인물 167인 퀴즈</title>
+  <title>역사탐구반 · 한국사 주요 인물 퀴즈</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
@@ -1555,7 +1555,7 @@
 
       isSpinning = true;
       btnSpin.disabled = true;
-      spinStatusMsg.textContent = "시대를 추첨하고 있습니다...";
+      spinStatusMsg.textContent = "퀴즈의 시대를 추첨하고 있습니다...";
 
       const chosenEra = availableEras[Math.floor(Math.random() * availableEras.length)];
       const eraIndex = ERAS.findIndex(e => e.id === chosenEra.id);
@@ -1613,9 +1613,9 @@
       quizRemainInEraBadge.textContent = `이 시대 남은 인물: ${candidates.length}명`;
       quizQuestionText.textContent = `“ ${targetPerson.desc} ”`;
 
-      hintDisplay.textContent = "초성 힌트: (버튼을 누르면 초성이 공개되고 타이머가 10초부터 다시 시작됩니다)";
+      hintDisplay.textContent = "초성 힌트: ";
       btnShowHint.disabled = false;
-      btnShowHint.textContent = "초성 힌트 보기";
+      btnShowHint.textContent = "바보 😛";
 
       screenSlot.classList.remove("active");
       screenQuiz.classList.add("active");
