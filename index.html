@@ -446,7 +446,7 @@
       justify-content: space-between;
       gap: 12px;
       padding-bottom: 18px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       border-bottom: 2px solid #d8cbb8;
     }
 
@@ -476,6 +476,29 @@
       border-radius: 3px;
     }
 
+    /* 퀴즈 본문 2단 레이아웃 (좌: 인물 사진 / 우: 문제+힌트+버튼) */
+    .quiz-body-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .quiz-body-grid {
+        grid-template-columns: 1fr;
+      }
+      .quiz-card {
+        padding: 28px 22px 24px;
+      }
+    }
+
+    .quiz-content-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
     .quiz-prompt-label {
       font-size: 1.05rem;
       font-weight: 700;
@@ -490,12 +513,12 @@
       background: #f5efe4;
       border-left: 5px solid var(--wood-mid);
       border-right: 5px solid var(--wood-mid);
-      padding: 28px 28px;
-      margin-bottom: 26px;
+      padding: 24px 24px;
+      margin-bottom: 20px;
       font-family: 'Noto Serif KR', serif;
-      font-size: 1.75rem;
+      font-size: 1.65rem;
       font-weight: 700;
-      line-height: 1.65;
+      line-height: 1.6;
       color: var(--ink-black);
       word-break: keep-all;
     }
@@ -510,15 +533,15 @@
       background: #efe6d5;
       border: 1.5px dashed var(--wood-light);
       border-radius: 4px;
-      padding: 14px 20px;
-      margin-bottom: 30px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
     }
 
     .hint-text {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: var(--wood-dark);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
     }
 
     .btn-hint {
@@ -546,8 +569,9 @@
 
     .quiz-actions {
       display: flex;
+      flex-wrap: wrap;
       justify-content: flex-end;
-      gap: 14px;
+      gap: 12px;
     }
 
     .btn-back {
@@ -682,7 +706,7 @@
       }
     }
 
-    /* 인물 초상화 족자 프레임 */
+    /* 인물 초상화 족자 프레임 (퀴즈 화면 · 정답 모달 공용) */
     .portrait-box {
       width: 240px;
       height: 300px;
@@ -916,20 +940,30 @@
           <span class="badge-num" id="quizRemainInEraBadge">이 시대 남은 인물: 5명</span>
         </div>
 
-        <div class="quiz-prompt-label">📜 다음 업적 및 특징에 해당하는 한국사 인물은 누구일까요?</div>
+        <div class="quiz-body-grid">
+          <!-- 좌측: 퀴즈 인물 사진 (이름 비공개) -->
+          <div class="portrait-box" id="quizPortraitContainer">
+            <!-- 자바스크립트로 초상화 이미지 또는 '?' 기본 카드 삽입 -->
+          </div>
 
-        <div class="quiz-question-box" id="quizQuestionText">
-          질문 내용이 여기에 표시됩니다.
-        </div>
+          <!-- 우측: 질문, 초성 힌트, 버튼 -->
+          <div class="quiz-content-col">
+            <div class="quiz-prompt-label">📜 다음 사진과 업적에 해당하는 한국사 인물은 누구일까요?</div>
 
-        <div class="hint-area">
-          <div class="hint-text" id="hintDisplay">초성 힌트: (버튼을 누르면 초성이 공개되고 타이머가 10초부터 다시 시작됩니다)</div>
-          <button class="btn-hint" id="btnShowHint">초성 힌트 보기</button>
-        </div>
+            <div class="quiz-question-box" id="quizQuestionText">
+              질문 내용이 여기에 표시됩니다.
+            </div>
 
-        <div class="quiz-actions">
-          <button class="btn-back" id="btnBackToSlot">돌림판으로 돌아가기</button>
-          <button class="btn-next" id="btnShowAnswer">다음 (정답 확인) ▶</button>
+            <div class="hint-area">
+              <div class="hint-text" id="hintDisplay">초성 힌트: (버튼을 누르면 초성이 공개되고 타이머가 10초부터 다시 시작됩니다)</div>
+              <button class="btn-hint" id="btnShowHint">초성 힌트 보기</button>
+            </div>
+
+            <div class="quiz-actions">
+              <button class="btn-back" id="btnBackToSlot">돌림판으로 돌아가기</button>
+              <button class="btn-next" id="btnShowAnswer">다음 (정답 확인) ▶</button>
+            </div>
+          </div>
         </div>
 
         <!-- 10초 제한시간 게이지 -->
@@ -1220,6 +1254,7 @@
     const quizEraBadge = document.getElementById("quizEraBadge");
     const quizNumBadge = document.getElementById("quizNumBadge");
     const quizRemainInEraBadge = document.getElementById("quizRemainInEraBadge");
+    const quizPortraitContainer = document.getElementById("quizPortraitContainer");
     const quizQuestionText = document.getElementById("quizQuestionText");
     const hintDisplay = document.getElementById("hintDisplay");
     const btnShowHint = document.getElementById("btnShowHint");
@@ -1422,20 +1457,64 @@
       }, 3250);
     }
 
+    // ==================== 초상화 렌더링 헬퍼 ====================
+    function renderQuizMysteryPortrait(subEra) {
+      quizPortraitContainer.innerHTML = `
+        <div class="portrait-fallback">
+          <div class="fallback-seal">?</div>
+          <div class="fallback-name">누구일까요?</div>
+          <div class="fallback-era">${subEra}</div>
+        </div>
+      `;
+    }
+
+    function getFallbackHTML(name, subEra) {
+      const firstChar = name.charAt(0);
+      return `
+        <div class="portrait-fallback">
+          <div class="fallback-seal">${firstChar}</div>
+          <div class="fallback-name">${name}</div>
+          <div class="fallback-era">${subEra}</div>
+        </div>
+      `;
+    }
+
+    function renderFallbackPortrait(person) {
+      portraitContainer.innerHTML = getFallbackHTML(person.name, person.subEra);
+    }
+
     // ==================== 선택된 시대의 랜덤 인물 퀴즈 열기 ====================
     function openQuizForEra(era) {
       const candidates = getRemainingByEra(era.id);
       if (candidates.length === 0) return;
 
-      currentPerson = candidates[Math.floor(Math.random() * candidates.length)];
+      const targetPerson = candidates[Math.floor(Math.random() * candidates.length)];
+      currentPerson = targetPerson;
 
-      // 이미지 미리 백그라운드 로딩
-      fetchPersonImage(currentPerson.wiki, currentPerson.name);
+      // 퀴즈 화면 좌측 초상화: 먼저 '?' 카드 세팅 후 이름 없이 사진만 로드
+      renderQuizMysteryPortrait(targetPerson.subEra);
+      fetchPersonImage(targetPerson.wiki, targetPerson.name).then((imgUrl) => {
+        if (!imgUrl || !currentPerson || currentPerson.no !== targetPerson.no) return;
+
+        const img = document.createElement("img");
+        img.src = imgUrl;
+        img.alt = "퀴즈 인물 사진";
+        img.referrerPolicy = "no-referrer";
+        img.onload = () => {
+          if (!currentPerson || currentPerson.no !== targetPerson.no) return;
+          quizPortraitContainer.innerHTML = "";
+          quizPortraitContainer.appendChild(img);
+        };
+        img.onerror = () => {
+          if (!currentPerson || currentPerson.no !== targetPerson.no) return;
+          renderQuizMysteryPortrait(targetPerson.subEra);
+        };
+      });
 
       quizEraBadge.textContent = `시대: ${era.name}`;
-      quizNumBadge.textContent = `인물 번호 #${currentPerson.no}`;
+      quizNumBadge.textContent = `인물 번호 #${targetPerson.no}`;
       quizRemainInEraBadge.textContent = `이 시대 남은 인물: ${candidates.length}명`;
-      quizQuestionText.textContent = `“ ${currentPerson.desc} ”`;
+      quizQuestionText.textContent = `“ ${targetPerson.desc} ”`;
 
       hintDisplay.textContent = "초성 힌트: (버튼을 누르면 초성이 공개되고 타이머가 10초부터 다시 시작됩니다)";
       btnShowHint.disabled = false;
@@ -1500,21 +1579,6 @@
         renderFallbackPortrait(targetPerson);
       };
     });
-
-    function getFallbackHTML(name, subEra) {
-      const firstChar = name.charAt(0);
-      return `
-        <div class="portrait-fallback">
-          <div class="fallback-seal">${firstChar}</div>
-          <div class="fallback-name">${name}</div>
-          <div class="fallback-era">${subEra}</div>
-        </div>
-      `;
-    }
-
-    function renderFallbackPortrait(person) {
-      portraitContainer.innerHTML = getFallbackHTML(person.name, person.subEra);
-    }
 
     // ==================== 팝업 닫기 -> 완료 처리 후 돌림판 복귀 ====================
     btnCloseModal.addEventListener("click", () => {
